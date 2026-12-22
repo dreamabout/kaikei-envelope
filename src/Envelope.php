@@ -9,6 +9,7 @@ use Dreamabout\KaikeiEnvelope\Payload\BalanceConvertedPayload;
 use Dreamabout\KaikeiEnvelope\Payload\OrderCapturedPayload;
 use Dreamabout\KaikeiEnvelope\Payload\OrderChargeAddedPayload;
 use Dreamabout\KaikeiEnvelope\Payload\OrderFeePayload;
+use Dreamabout\KaikeiEnvelope\Payload\OrderInternalUsePayload;
 use Dreamabout\KaikeiEnvelope\Payload\OrderRefundedPayload;
 use Dreamabout\KaikeiEnvelope\Payload\OrderShippedPayload;
 use Dreamabout\KaikeiEnvelope\Payload\PaymentPrepaidPayload;
@@ -96,6 +97,7 @@ final class Envelope
             EventType::PayoutAmended => PayoutAmendedPayload::fromArray($rawData),
             EventType::OrderChargeAdded => OrderChargeAddedPayload::fromArray($rawData),
             EventType::BalanceConverted => BalanceConvertedPayload::fromArray($rawData),
+            EventType::OrderInternalUse => OrderInternalUsePayload::fromArray($rawData),
             EventType::PurchasePrepaymentApproved => PurchasePrepaymentApprovedPayload::fromArray($rawData),
             EventType::PurchaseInvoiceApproved => PurchaseInvoiceApprovedPayload::fromArray($rawData),
             EventType::PurchaseCreditNoteApproved => PurchaseCreditNoteApprovedPayload::fromArray($rawData),

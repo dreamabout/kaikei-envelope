@@ -11,6 +11,7 @@ use Dreamabout\KaikeiEnvelope\Payload\BalanceConvertedPayload;
 use Dreamabout\KaikeiEnvelope\Payload\OrderCapturedPayload;
 use Dreamabout\KaikeiEnvelope\Payload\OrderChargeAddedPayload;
 use Dreamabout\KaikeiEnvelope\Payload\OrderFeePayload;
+use Dreamabout\KaikeiEnvelope\Payload\OrderInternalUsePayload;
 use Dreamabout\KaikeiEnvelope\Payload\OrderRefundedPayload;
 use Dreamabout\KaikeiEnvelope\Payload\OrderShippedPayload;
 use Dreamabout\KaikeiEnvelope\Payload\PaymentPrepaidPayload;
@@ -135,6 +136,7 @@ final class SchemaDtoEquivalenceTest extends TestCase
         yield 'payout.amended'  => [self::SCHEMA_DIR . '/payout_amended.payload.schema.json', PayoutAmendedPayload::class];
         yield 'order.charge_added' => [self::SCHEMA_DIR . '/order_charge_added.payload.schema.json', OrderChargeAddedPayload::class];
         yield 'balance.converted' => [self::SCHEMA_DIR . '/balance_converted.payload.schema.json', BalanceConvertedPayload::class];
+        yield 'order.internal_use' => [self::SCHEMA_DIR . '/order_internal_use.payload.schema.json', OrderInternalUsePayload::class];
         yield 'purchase.prepayment_approved'  => [self::SCHEMA_DIR . '/purchase_prepayment_approved.payload.schema.json', PurchasePrepaymentApprovedPayload::class];
         yield 'purchase.invoice_approved'     => [self::SCHEMA_DIR . '/purchase_invoice_approved.payload.schema.json', PurchaseInvoiceApprovedPayload::class];
         yield 'purchase.credit_note_approved' => [self::SCHEMA_DIR . '/purchase_credit_note_approved.payload.schema.json', PurchaseCreditNoteApprovedPayload::class];

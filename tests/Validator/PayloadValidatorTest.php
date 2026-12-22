@@ -36,6 +36,7 @@ final class PayloadValidatorTest extends TestCase
         'payout_amended'     => 'payout.amended',
         'order_charge_added' => 'order.charge_added',
         'balance_converted'  => 'balance.converted',
+        'order_internal_use' => 'order.internal_use',
     ];
 
     /** v2 only: v1 is the frozen mirror of the contract deployed before them. */
@@ -273,6 +274,72 @@ final class PayloadValidatorTest extends TestCase
         self::assertSame(ValidationResult::HTTP_UNPROCESSABLE, $result->httpStatus);
         self::assertSame('invalid_data', $this->firstError($result)->code);
         self::assertSame('data.conversion_id', $this->firstError($result)->field);
+    }
+
+    public function testOrderInternalUseInAVersionOneEnvelopeIsAnUnknownEventType(): void
+    {
+        $data = $this->json(self::FIXTURE_ROOT . '/v2/order_internal_use/valid.json');
+
+        $result = $this->validator->validate($this->envelope(1, 'order.internal_use', $data));
+
+        self::assertSame(ValidationResult::HTTP_BAD_REQUEST, $result->httpStatus);
+        self::assertSame('unknown_event_type', $this->firstError($result)->code);
+    }
+
+    /**
+     * The purpose selects the account the goods are booked to, so an event
+     * without one cannot be booked.
+     */
+    public function testOrderInternalUseWithoutPurposeIsInvalidData(): void
+    {
+        $data = $this->json(self::FIXTURE_ROOT . '/v2/order_internal_use/invalid_missing_purpose.json');
+
+        $result = $this->validator->validate($this->envelope(2, 'order.internal_use', $data));
+
+        self::assertSame(ValidationResult::HTTP_UNPROCESSABLE, $result->httpStatus);
+        self::assertSame('invalid_data', $this->firstError($result)->code);
+        self::assertSame('data.purpose', $this->firstError($result)->field);
+    }
+
+    /**
+     * `marketing` was split into influencer and kampagne, so the old value is
+     * no longer a purpose: the producer maps it before sending.
+     */
+    public function testOrderInternalUseWithAnUnknownPurposeIsInvalidData(): void
+    {
+        $data = $this->json(self::FIXTURE_ROOT . '/v2/order_internal_use/invalid_unknown_purpose.json');
+
+        $result = $this->validator->validate($this->envelope(2, 'order.internal_use', $data));
+
+        self::assertSame(ValidationResult::HTTP_UNPROCESSABLE, $result->httpStatus);
+        self::assertSame('invalid_data', $this->firstError($result)->code);
+        self::assertSame('data.purpose', $this->firstError($result)->field);
+    }
+
+    public function testOrderInternalUseLineWithoutUnitCostIsInvalidData(): void
+    {
+        $data = $this->json(self::FIXTURE_ROOT . '/v2/order_internal_use/invalid_line_without_unit_cost.json');
+
+        $result = $this->validator->validate($this->envelope(2, 'order.internal_use', $data));
+
+        self::assertSame(ValidationResult::HTTP_UNPROCESSABLE, $result->httpStatus);
+        self::assertSame('invalid_data', $this->firstError($result)->code);
+        self::assertStringStartsWith('data.lines', $this->firstError($result)->field);
+    }
+
+    /**
+     * A line at cost 0 would be booked as nothing and leave the goods on stock
+     * in the accounts: it is rejected, not booked.
+     */
+    public function testOrderInternalUseLineWithAZeroUnitCostIsAnInvariantViolation(): void
+    {
+        $data = $this->json(self::FIXTURE_ROOT . '/v2/order_internal_use/invariant_zero_unit_cost.json');
+
+        $result = $this->validator->validate($this->envelope(2, 'order.internal_use', $data));
+
+        self::assertSame(ValidationResult::HTTP_UNPROCESSABLE, $result->httpStatus);
+        self::assertSame('invariant_violated', $this->firstError($result)->code);
+        self::assertSame('data.lines.0.unit_cost', $this->firstError($result)->field);
     }
 
     /**

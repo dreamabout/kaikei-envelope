@@ -9,7 +9,35 @@ and this project adheres to [Semantic Versioning][semver].
 
 ## [Unreleased]
 
-[Unreleased]: https://github.com/dreamabout/kaikei-envelope/compare/v1.20.0...HEAD
+[Unreleased]: https://github.com/dreamabout/kaikei-envelope/compare/v1.21.0...HEAD
+
+## [1.21.0] - 2026-12-22
+
+### Added
+
+- **`order.internal_use`** (v2 only): goods taken out of stock for the shop's
+  own use rather than sold -- given to an influencer, used in a campaign or as
+  a sample, or a photo-shoot or showroom loan that did not come back. Before it
+  the contract could only express goods leaving stock as a sale
+  (`order.shipped`), so an internal order was either booked as a sale or not
+  booked at all, and its goods stayed on stock in the accounts.
+
+  Fields: `shop_id`, `order_id`, `purpose` (one of `influencer`, `kampagne`,
+  `proever`, `foto`, `showroom`), `reversal` and `lines[]` of `{sku, quantity,
+  unit_cost}`, the cost per unit in DKK excl. VAT. No invoice number and no VAT.
+  `reversal: true` is the same goods coming back via a credit note, booked the
+  other way at the same cost. The schema rejects a missing or unknown
+  `purpose` and a line without `unit_cost`; tier 3 rejects a `unit_cost` of 0
+  (`invariant_violated` on `data.lines.N.unit_cost`), so a line is never booked
+  at nothing.
+
+  New: `EventType::OrderInternalUse`, `Payload\OrderInternalUsePayload`,
+  `schemas/v2/order_internal_use.payload.schema.json`, fixtures and
+  `docs/events/order_internal_use.md`.
+
+  The receiver must run 1.21 before the producer sends it.
+
+[1.21.0]: https://github.com/dreamabout/kaikei-envelope/compare/v1.20.0...v1.21.0
 
 ## [1.20.0] - 2026-10-11
 

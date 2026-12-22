@@ -1,0 +1,10 @@
+{
+    "shop_id": "1",
+    "order_id": "O-200",
+    "purpose": "influencer",
+    "reversal": false,
+    "lines": [
+        { "sku": "LAMP-01", "quantity": 1, "unit_cost": "412.50" },
+        { "sku": "VASE-07", "quantity": 2, "unit_cost": "89.00" }
+    ]
+}

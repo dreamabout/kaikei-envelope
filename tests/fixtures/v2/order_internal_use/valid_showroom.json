@@ -1,0 +1,9 @@
+{
+    "shop_id": "2",
+    "order_id": "O-201",
+    "purpose": "showroom",
+    "reversal": false,
+    "lines": [
+        { "sku": "SOFA-02", "quantity": 1, "unit_cost": "6400.00" }
+    ]
+}

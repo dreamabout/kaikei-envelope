@@ -27,6 +27,7 @@
                 "payout.amended",
                 "order.charge_added",
                 "balance.converted",
+                "order.internal_use",
                 "purchase.prepayment_approved",
                 "purchase.invoice_approved",
                 "purchase.credit_note_approved",

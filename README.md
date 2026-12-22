@@ -144,6 +144,7 @@ $envelope = Envelope::fromArray($decoded);
 | `payout.amended` (v2 only) | a reported payout gained transactions | re-reconcile; book any fee difference |
 | `order.charge_added` (v2 only) | a charge after shipping, e.g. a payment fee paid by link | supplementary invoice voucher |
 | `balance.converted` (v2 only) | currency conversion in a provider balance (PayPal T0200) | move between the balance's currencies |
+| `order.internal_use` (v2 only) | goods taken out of stock for own use (gift, sample, a loan that did not come back), or their return | stock → purpose account at cost, no VAT |
 
 Purchase events (v2 only, 1.13.0) -- supplier obligations, both ways. See
 [`docs/events/purchase.md`](docs/events/purchase.md).

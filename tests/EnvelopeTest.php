@@ -10,6 +10,7 @@ use Dreamabout\KaikeiEnvelope\Payload\AccountFeePayload;
 use Dreamabout\KaikeiEnvelope\Payload\BalanceConvertedPayload;
 use Dreamabout\KaikeiEnvelope\Payload\OrderCapturedPayload;
 use Dreamabout\KaikeiEnvelope\Payload\OrderChargeAddedPayload;
+use Dreamabout\KaikeiEnvelope\Payload\OrderInternalUsePayload;
 use Dreamabout\KaikeiEnvelope\Payload\OrderRefundedPayload;
 use Dreamabout\KaikeiEnvelope\Payload\OrderShippedPayload;
 use Dreamabout\KaikeiEnvelope\Payload\PaymentPrepaidPayload;
@@ -102,6 +103,15 @@ final class EnvelopeTest extends TestCase
             'converted_at' => '2026-01-15T10:00:00Z',
         ]);
         self::assertInstanceOf(BalanceConvertedPayload::class, $env->data);
+    }
+
+    public function testOrderInternalUseDispatchesToCorrectPayload(): void
+    {
+        $env = $this->build(EventType::OrderInternalUse, [
+            'shop_id' => '1', 'order_id' => 'O-200', 'purpose' => 'influencer', 'reversal' => false,
+            'lines' => [['sku' => 'LAMP-01', 'quantity' => 1, 'unit_cost' => '412.50']],
+        ]);
+        self::assertInstanceOf(OrderInternalUsePayload::class, $env->data);
     }
 
     public function testPayoutDisbursedDispatchesToCorrectPayload(): void
