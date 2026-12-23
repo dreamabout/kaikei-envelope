@@ -20,7 +20,7 @@ Schema: [v2](../../schemas/v2/order_internal_use.payload.schema.json)
 |---|---|---|---|
 | `shop_id` | string | yes | The producer's shop the order belongs to. |
 | `order_id` | string | yes | The internal order. A reversal names the same order. |
-| `purpose` | string | yes | `influencer`, `kampagne`, `proever`, `foto` or `showroom`. Selects the debit account on the receiver. |
+| `purpose` | string | yes | `influencer`, `kampagne`, `proever`, `vedligeholdelse`, `foto` or `showroom`. Selects the debit account on the receiver. |
 | `reversal` | boolean | yes | `false`: the goods left stock. `true`: the same goods came back via a credit note. |
 | `lines` | array | yes | At least one line. |
 
@@ -42,6 +42,7 @@ the cost is always the stock value in DKK.
 | `influencer` | Given to an influencer. |
 | `kampagne` | Used in a campaign or a competition. |
 | `proever` | A sample. |
+| `vedligeholdelse` | Cleaning supplies, maintenance and the like, used by the shop itself. |
 | `foto` | A photo-shoot loan that did not come back. |
 | `showroom` | A showroom loan that did not come back. |
 

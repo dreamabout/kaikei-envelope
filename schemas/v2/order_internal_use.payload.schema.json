@@ -19,8 +19,8 @@
         },
         "purpose": {
             "type": "string",
-            "enum": ["influencer", "kampagne", "proever", "foto", "showroom"],
-            "description": "Why the goods left stock. Selects the debit account on the receiver: influencer (given to an influencer), kampagne (campaigns and competitions), proever (samples), foto (a photo-shoot loan that did not come back), showroom (a showroom loan that did not come back)."
+            "enum": ["influencer", "kampagne", "proever", "vedligeholdelse", "foto", "showroom"],
+            "description": "Why the goods left stock. Selects the debit account on the receiver: influencer (given to an influencer), kampagne (campaigns and competitions), proever (samples), vedligeholdelse (cleaning supplies, maintenance and the like, used by the shop itself), foto (a photo-shoot loan that did not come back), showroom (a showroom loan that did not come back)."
         },
         "reversal": {
             "type": "boolean",

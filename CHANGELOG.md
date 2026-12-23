@@ -17,14 +17,14 @@ and this project adheres to [Semantic Versioning][semver].
 
 - **`order.internal_use`** (v2 only): goods taken out of stock for the shop's
   own use rather than sold -- given to an influencer, used in a campaign or as
-  a sample, or a photo-shoot or showroom loan that did not come back. Before it
-  the contract could only express goods leaving stock as a sale
+  a sample, used by the shop itself for cleaning or maintenance, or a
+  photo-shoot or showroom loan that did not come back. Before it the contract could only express goods leaving stock as a sale
   (`order.shipped`), so an internal order was either booked as a sale or not
   booked at all, and its goods stayed on stock in the accounts.
 
   Fields: `shop_id`, `order_id`, `purpose` (one of `influencer`, `kampagne`,
-  `proever`, `foto`, `showroom`), `reversal` and `lines[]` of `{sku, quantity,
-  unit_cost}`, the cost per unit in DKK excl. VAT. No invoice number and no VAT.
+  `proever`, `vedligeholdelse`, `foto`, `showroom`), `reversal` and `lines[]`
+  of `{sku, quantity, unit_cost}`, the cost per unit in DKK excl. VAT. No invoice number and no VAT.
   `reversal: true` is the same goods coming back via a credit note, booked the
   other way at the same cost. The schema rejects a missing or unknown
   `purpose` and a line without `unit_cost`; tier 3 rejects a `unit_cost` of 0

@@ -24,7 +24,7 @@ use Dreamabout\KaikeiEnvelope\PayloadInterface;
  */
 final class OrderInternalUsePayload implements PayloadInterface
 {
-    public const PURPOSES = ['influencer', 'kampagne', 'proever', 'foto', 'showroom'];
+    public const PURPOSES = ['influencer', 'kampagne', 'proever', 'vedligeholdelse', 'foto', 'showroom'];
 
     /**
      * @param list<array{sku: string, quantity: int, unit_cost: string}> $lines

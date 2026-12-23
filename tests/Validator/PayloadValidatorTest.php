@@ -287,6 +287,21 @@ final class PayloadValidatorTest extends TestCase
     }
 
     /**
+     * vedligeholdelse (cleaning supplies, maintenance and the like, used by
+     * the shop itself) is a take-out like influencer/kampagne/proever, not a
+     * loan: it is a valid purpose from the moment the goods are shipped.
+     */
+    public function testOrderInternalUseWithPurposeVedligeholdelseIsValid(): void
+    {
+        $data = $this->json(self::FIXTURE_ROOT . '/v2/order_internal_use/valid_vedligeholdelse.json');
+
+        $result = $this->validator->validate($this->envelope(2, 'order.internal_use', $data));
+
+        self::assertTrue($result->isValid(), $this->dump($result));
+        self::assertSame('vedligeholdelse', $data['purpose']);
+    }
+
+    /**
      * The purpose selects the account the goods are booked to, so an event
      * without one cannot be booked.
      */
