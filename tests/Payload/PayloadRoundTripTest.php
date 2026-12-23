@@ -9,6 +9,7 @@ use Dreamabout\KaikeiEnvelope\Payload\BalanceConvertedPayload;
 use Dreamabout\KaikeiEnvelope\Payload\OrderCapturedPayload;
 use Dreamabout\KaikeiEnvelope\Payload\OrderChargeAddedPayload;
 use Dreamabout\KaikeiEnvelope\Payload\OrderFeePayload;
+use Dreamabout\KaikeiEnvelope\Payload\OrderInternalUsePayload;
 use Dreamabout\KaikeiEnvelope\Payload\OrderRefundedPayload;
 use Dreamabout\KaikeiEnvelope\Payload\OrderShippedPayload;
 use Dreamabout\KaikeiEnvelope\Payload\PaymentPrepaidPayload;
@@ -330,6 +331,22 @@ final class PayloadRoundTripTest extends TestCase
         ];
 
         self::assertSame($in, BalanceConvertedPayload::fromArray($in)->toArray());
+    }
+
+    public function testOrderInternalUseRoundTrip(): void
+    {
+        $in = [
+            'shop_id'  => '1',
+            'order_id' => 'O-200',
+            'purpose'  => 'kampagne',
+            'reversal' => true,
+            'lines'    => [
+                ['sku' => 'LAMP-01', 'quantity' => 1, 'unit_cost' => '412.50'],
+                ['sku' => 'VASE-07', 'quantity' => 2, 'unit_cost' => '89.00'],
+            ],
+        ];
+
+        self::assertSame($in, OrderInternalUsePayload::fromArray($in)->toArray());
     }
 
     public function testPaymentPrepaidRoundTrip(): void

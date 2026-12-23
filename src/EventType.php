@@ -47,6 +47,11 @@ namespace Dreamabout\KaikeiEnvelope;
  * conversion inside a payment provider's multi-currency balance (PayPal
  * T0200), `from` one currency `to` another. See
  * docs/events/balance_converted.md.
+ *
+ * `order.internal_use` (added 1.21.0) is additive, v2 only: goods taken out
+ * of stock for the shop's own use (a gift, a sample, a loan that did not come
+ * back), booked at cost with no invoice and no VAT, or `reversal` when they
+ * came back. See docs/events/order_internal_use.md.
  */
 enum EventType: string
 {
@@ -61,6 +66,7 @@ enum EventType: string
     case PayoutAmended   = 'payout.amended';
     case OrderChargeAdded = 'order.charge_added';
     case BalanceConverted = 'balance.converted';
+    case OrderInternalUse = 'order.internal_use';
 
     case PurchasePrepaymentApproved = 'purchase.prepayment_approved';
     case PurchaseInvoiceApproved    = 'purchase.invoice_approved';
@@ -84,7 +90,7 @@ enum EventType: string
     /**
      * The first `schema_version` that carries this event type. v1 is frozen
      * as the mirror of the contract deployed before the purchase events, so
-     * they, `payout.amended`, `order.charge_added` and `balance.converted` exist from v2; the receiver answers a v1 envelope carrying one
+     * they, `payout.amended`, `order.charge_added`, `balance.converted` and `order.internal_use` exist from v2; the receiver answers a v1 envelope carrying one
      * with `unknown_event_type`.
      */
     public function minimumSchemaVersion(): int
@@ -99,7 +105,8 @@ enum EventType: string
             self::PurchaseRejected,
             self::PayoutAmended,
             self::OrderChargeAdded,
-            self::BalanceConverted => 2,
+            self::BalanceConverted,
+            self::OrderInternalUse => 2,
             default => 1,
         };
     }

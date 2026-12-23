@@ -293,6 +293,7 @@ final class PayloadValidator
             EventType::AccountFee => $this->feeErrors($data),
             EventType::OrderCaptured => $this->settlementBlockErrors($data),
             EventType::BalanceConverted => $this->conversionErrors($data),
+            EventType::OrderInternalUse => $this->internalUseErrors($data),
             // payout.disbursed carries a single gross amount -- no
             // cross-field arithmetic invariant the schema can't already
             // express (amount pattern, required keys). Schema-tier only.
@@ -586,6 +587,31 @@ final class PayloadValidator
         $toCurrency = (string) (((array) ($data['to'] ?? []))['currency'] ?? '');
         if ($fromCurrency === $toCurrency) {
             $errors[] = new FieldError('data.to.currency', 'invariant_violated', "A conversion must change currency (from and to are both {$toCurrency}).");
+        }
+
+        return $errors;
+    }
+
+    /**
+     * Goods taken out for internal use are booked at cost, so every line must
+     * carry a positive cost price. The schema requires `unit_cost` and rejects
+     * a negative one; a zero cost is checked here, because a line booked at
+     * 0 would leave the goods on stock in the accounts without anyone noticing.
+     *
+     * @param array<string, mixed> $data
+     *
+     * @return list<FieldError>
+     */
+    private function internalUseErrors(array $data): array
+    {
+        // Reached only after the data schema validated: lines is a non-empty
+        // list of {sku, quantity, unit_cost} with a non-negative decimal cost.
+        $errors = [];
+        foreach (\array_values((array) ($data['lines'] ?? [])) as $i => $line) {
+            $cost = (string) (((array) $line)['unit_cost'] ?? '0');
+            if (\bccomp($cost, '0.00', 2) <= 0) {
+                $errors[] = new FieldError("data.lines.{$i}.unit_cost", 'invariant_violated', "Internal use is booked at cost, so unit_cost must be positive (got {$cost}).");
+            }
         }
 
         return $errors;

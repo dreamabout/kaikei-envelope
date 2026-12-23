@@ -15,9 +15,9 @@ use PHPUnit\Framework\TestCase;
  */
 final class EventTypeTest extends TestCase
 {
-    public function testEighteenCasesExist(): void
+    public function testNineteenCasesExist(): void
     {
-        self::assertCount(18, EventType::cases());
+        self::assertCount(19, EventType::cases());
     }
 
     /**
@@ -31,7 +31,7 @@ final class EventTypeTest extends TestCase
     public function testEveryOtherEventIsAvailableFromSchemaVersionOne(): void
     {
         foreach (EventType::cases() as $type) {
-            if (\str_starts_with($type->value, 'purchase.') || EventType::PayoutAmended === $type || EventType::OrderChargeAdded === $type || EventType::BalanceConverted === $type) {
+            if (\str_starts_with($type->value, 'purchase.') || EventType::PayoutAmended === $type || EventType::OrderChargeAdded === $type || EventType::BalanceConverted === $type || EventType::OrderInternalUse === $type) {
                 continue;
             }
             self::assertSame(1, $type->minimumSchemaVersion(), $type->value);
@@ -87,6 +87,15 @@ final class EventTypeTest extends TestCase
         self::assertSame(2, EventType::BalanceConverted->minimumSchemaVersion());
     }
 
+    /**
+     * order.internal_use (1.21.0) is v2 only, like payout.amended: v1 is frozen.
+     */
+    public function testOrderInternalUseNeedsSchemaVersionTwo(): void
+    {
+        self::assertSame('order.internal_use', EventType::OrderInternalUse->value);
+        self::assertSame(2, EventType::OrderInternalUse->minimumSchemaVersion());
+    }
+
     public function testAccountFeeCaseMapsToWireString(): void
     {
         self::assertSame('account.fee', EventType::AccountFee->value);
@@ -109,6 +118,7 @@ final class EventTypeTest extends TestCase
         yield 'payout.amended'   => ['payout.amended',   EventType::PayoutAmended];
         yield 'order.charge_added' => ['order.charge_added', EventType::OrderChargeAdded];
         yield 'balance.converted'  => ['balance.converted',  EventType::BalanceConverted];
+        yield 'order.internal_use' => ['order.internal_use', EventType::OrderInternalUse];
         yield from self::purchaseWireStrings();
     }
 

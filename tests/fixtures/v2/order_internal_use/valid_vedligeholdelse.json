@@ -1,0 +1,9 @@
+{
+    "shop_id": "2",
+    "order_id": "O-202",
+    "purpose": "vedligeholdelse",
+    "reversal": false,
+    "lines": [
+        { "sku": "CLEAN-01", "quantity": 3, "unit_cost": "45.00" }
+    ]
+}

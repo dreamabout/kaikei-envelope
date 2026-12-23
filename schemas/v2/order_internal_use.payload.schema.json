@@ -1,0 +1,51 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://github.com/dreamabout/kaikei-envelope/schemas/v2/order_internal_use.payload.schema.json",
+    "title": "order.internal_use payload",
+    "description": "Goods taken out of stock for the shop's own use, not sold: given to an influencer, used in a campaign or as a sample, or a loan for a photo shoot or the showroom that did not come back. No invoice, no VAT and no sale: the receiver books the cost price of the lines from stock to the purpose's account. reversal=true is the same goods coming back (a credit note), booked the other way at the same cost.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["shop_id", "order_id", "purpose", "reversal", "lines"],
+    "properties": {
+        "shop_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The producer's shop the order belongs to."
+        },
+        "order_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The internal order the goods left on. A reversal names the same order."
+        },
+        "purpose": {
+            "type": "string",
+            "enum": ["influencer", "kampagne", "proever", "vedligeholdelse", "foto", "showroom"],
+            "description": "Why the goods left stock. Selects the debit account on the receiver: influencer (given to an influencer), kampagne (campaigns and competitions), proever (samples), vedligeholdelse (cleaning supplies, maintenance and the like, used by the shop itself), foto (a photo-shoot loan that did not come back), showroom (a showroom loan that did not come back)."
+        },
+        "reversal": {
+            "type": "boolean",
+            "description": "false: the goods left stock. true: the same goods came back via a credit note, booked the other way at the same cost price."
+        },
+        "lines": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/line" }
+        }
+    },
+    "$defs": {
+        "line": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["sku", "quantity", "unit_cost"],
+            "properties": {
+                "sku": { "type": "string", "minLength": 1 },
+                "quantity": { "type": "integer", "minimum": 1 },
+                "unit_cost": {
+                    "type": "string",
+                    "pattern": "^\\d+\\.\\d{2}$",
+                    "description": "Cost price per unit in DKK, exclusive of VAT. Required and > 0 (invariant): a line without a cost is rejected rather than booked at 0."
+                }
+            }
+        }
+    }
+}

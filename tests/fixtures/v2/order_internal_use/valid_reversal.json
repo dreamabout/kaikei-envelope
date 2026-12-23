@@ -1,0 +1,9 @@
+{
+    "shop_id": "1",
+    "order_id": "O-200",
+    "purpose": "kampagne",
+    "reversal": true,
+    "lines": [
+        { "sku": "VASE-07", "quantity": 1, "unit_cost": "89.00" }
+    ]
+}

@@ -1,0 +1,9 @@
+{
+    "shop_id": "1",
+    "order_id": "O-200",
+    "purpose": "marketing",
+    "reversal": false,
+    "lines": [
+        { "sku": "LAMP-01", "quantity": 1, "unit_cost": "412.50" }
+    ]
+}
