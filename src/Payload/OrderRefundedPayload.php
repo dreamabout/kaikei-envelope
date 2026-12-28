@@ -18,7 +18,10 @@ use Dreamabout\KaikeiEnvelope\PayloadInterface;
  *                       v2 (1.20.0) also accepts type 'customer_credit' -- a balance
  *                       owed to the customer paid back: negative, no VAT, no goods
  *   - refund_payments : array of {gateway, original_transaction_id, refund_transaction_id, amount};
- *                       non-empty, unless `unpaid` is true, when it must be empty
+ *                       non-empty, unless `unpaid` is true, when it must be empty.
+ *                       v2 (1.22.0) legs may carry an optional `refunded_at` (ISO 8601,
+ *                       UTC): the day that leg's money went back, which the receiver
+ *                       books the money on while the credit note keeps the event's date
  *
  * Optional:
  *   - customer            : object {country_code: string, is_b2b: bool, ...} -- the SAME

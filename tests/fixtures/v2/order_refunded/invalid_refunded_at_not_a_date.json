@@ -1,0 +1,10 @@
+{
+    "order_id": "O-311",
+    "reason": "customer_request",
+    "items": [
+        { "type": "physical", "gross_amount": "-100.00", "vat_amount": "-20.00", "vat_rate": "0.25" }
+    ],
+    "refund_payments": [
+        { "gateway": "costplus", "original_transaction_id": "cp_orig", "refund_transaction_id": "cp_refund", "amount": "100.00", "refunded_at": "27.12.2026" }
+    ]
+}

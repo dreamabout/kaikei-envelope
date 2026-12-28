@@ -9,7 +9,30 @@ and this project adheres to [Semantic Versioning][semver].
 
 ## [Unreleased]
 
-[Unreleased]: https://github.com/dreamabout/kaikei-envelope/compare/v1.21.0...HEAD
+[Unreleased]: https://github.com/dreamabout/kaikei-envelope/compare/v1.22.0...HEAD
+
+## [1.22.0] - 2026-12-28
+
+### Added
+
+- **`refunded_at`** on each `order.refunded` refund payment (v2 only): when the
+  provider confirmed that leg's money went back, an ISO 8601 date-time in UTC.
+  Before it the whole refund carried the credit note's date, so a refund whose
+  money went back in a later month was booked in the credit note's month --
+  which can be a period the ledger has already locked.
+
+  The receiver books the credit note on the event's date and each leg's money
+  on its `refunded_at`. The field is optional: events without it stay valid, and
+  the receiver falls back to a date of its own for such a leg. The value must
+  end in an upper-case `Z` -- no offset, no missing zone, no lower case, no leap
+  second -- so its day never depends on the receiver's default time zone. A
+  `refunded_at` that is not such a date-time is rejected (`invalid_data` on
+  `data.refund_payments[N].refunded_at`). No DTO change: `refund_payments` is
+  carried as arrays, so `OrderRefundedPayload` round-trips the field as is.
+
+  See *Booking dates* in `docs/events/order_refunded.md`.
+
+[1.22.0]: https://github.com/dreamabout/kaikei-envelope/compare/v1.21.0...v1.22.0
 
 ## [1.21.0] - 2026-12-22
 
