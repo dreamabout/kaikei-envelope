@@ -57,6 +57,12 @@ final class RefundedAtTest extends TestCase
         yield 'empty'              => [''];
         yield 'unix timestamp'     => [1767207600];
         yield 'null'               => [null];
+        yield 'no time zone'       => ['2026-12-31T23:30:00'];
+        yield 'lower-case t and z' => ['2026-12-31t23:30:00z'];
+        yield 'lower-case z'       => ['2026-12-31T23:30:00z'];
+        yield 'offset, not UTC'    => ['2026-12-31T23:30:00+01:00'];
+        yield 'leap second'        => ['2026-12-31T23:59:60Z'];
+        yield 'space for T'        => ['2026-12-31 23:30:00Z'];
     }
 
     /**

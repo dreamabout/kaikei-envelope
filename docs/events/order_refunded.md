@@ -78,7 +78,7 @@ Each leg in `refund_payments[]` therefore carries an optional `refunded_at`:
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `refunded_at` | string | no | When the provider confirmed this leg's money went back. ISO 8601 date-time in UTC, e.g. `2026-12-27T19:00:00Z`; the receiver takes the Danish calendar day of it. A value that is not a valid date-time is rejected (`invalid_data` on `data.refund_payments[<i>].refunded_at`). |
+| `refunded_at` | string | no | When the provider confirmed this leg's money went back. ISO 8601 date-time in UTC with an upper-case `T` and `Z`, e.g. `2026-12-27T19:00:00Z` or `2026-12-27T19:00:00.123Z`; the receiver takes the Danish calendar day of it. A value without a time zone, with an offset other than `Z`, in lower case, with a leap second (`:60`) or that is not a valid date-time is rejected (`invalid_data` on `data.refund_payments[<i>].refunded_at`). |
 
 ```json
 "refund_payments": [

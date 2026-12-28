@@ -23,8 +23,10 @@ and this project adheres to [Semantic Versioning][semver].
 
   The receiver books the credit note on the event's date and each leg's money
   on its `refunded_at`. The field is optional: events without it stay valid, and
-  the receiver falls back to a date of its own for such a leg. A `refunded_at`
-  that is not a valid date-time is rejected (`invalid_data` on
+  the receiver falls back to a date of its own for such a leg. The value must
+  end in an upper-case `Z` -- no offset, no missing zone, no lower case, no leap
+  second -- so its day never depends on the receiver's default time zone. A
+  `refunded_at` that is not such a date-time is rejected (`invalid_data` on
   `data.refund_payments[N].refunded_at`). No DTO change: `refund_payments` is
   carried as arrays, so `OrderRefundedPayload` round-trips the field as is.
 
