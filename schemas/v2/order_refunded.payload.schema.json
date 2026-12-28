@@ -211,6 +211,11 @@
         "amount": {
           "type": "string",
           "pattern": "^-?\\d+\\.\\d{2}$"
+        },
+        "refunded_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the provider confirmed this leg's money went back, ISO 8601 in UTC (1.22.0). The receiver books the credit note on the event's date and this leg's money on refunded_at, which can be a later day or month. Optional: a leg without it is booked on the receiver's own date, as before."
         }
       }
     }

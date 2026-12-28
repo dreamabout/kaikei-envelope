@@ -1,0 +1,12 @@
+{
+    "order_id": "O-310",
+    "reason": "customer_request",
+    "items": [
+        { "type": "physical", "gross_amount": "-150.00", "vat_amount": "-30.00", "vat_rate": "0.25" }
+    ],
+    "refund_payments": [
+        { "gateway": "gift_card", "original_transaction_id": "gc_orig", "refund_transaction_id": "gc_refund", "amount": "50.00" },
+        { "gateway": "costplus", "original_transaction_id": "cp_orig", "refund_transaction_id": "cp_refund", "amount": "100.00", "refunded_at": "2026-12-27T19:00:00Z" }
+    ],
+    "credit_note_number": "CN-2026-0310"
+}

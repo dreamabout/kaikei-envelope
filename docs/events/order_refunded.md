@@ -14,7 +14,7 @@ Schemas:
 | `order_id` | string | yes | Producer order identifier. |
 | `reason` | string | yes | `customer_request | chargeback | merchant_initiated | other`. |
 | `items` | array | yes | Non-empty; refunded lines carry **negative** `gross_amount`/`vat_amount`. Optional per-item `unit_cost` (positive DKK cost of one unit, `^\d+\.\d{2}$`) + `quantity` reverse the cost-of-goods booking — the receiver restocks inventory at `unit_cost × quantity`. Omit → no cost reversal. Added in schema **v1.2.0**. |
-| `refund_payments` | array | yes | Non-empty, unless `unpaid` is true (then empty); each `{gateway, original_transaction_id, refund_transaction_id, amount}`. `gateway` uses the same accounting slugs as `order.shipped`'s `payments[]`; a refund back onto a gift card is `gift_card`, the name the receiver posts to the gift-card liability on. |
+| `refund_payments` | array | yes | Non-empty, unless `unpaid` is true (then empty); each `{gateway, original_transaction_id, refund_transaction_id, amount}`, plus an optional `refunded_at` (v2, see [Booking dates](#booking-dates)). `gateway` uses the same accounting slugs as `order.shipped`'s `payments[]`; a refund back onto a gift card is `gift_card`, the name the receiver posts to the gift-card liability on. |
 | `currency` | string | no | ISO 4217. |
 | `fx_rate` (v2) / `fx_rate_to_dkk` (v1) | string | no | Positive decimal rate to DKK. |
 | `prepayment_event_id` | string | no | ULID linking back to a prior `payment.prepaid`. |
@@ -63,6 +63,40 @@ invariant is unchanged — the credit counts like any other line:
 
 - v2 only. v1 is unchanged and rejects the type (`invalid_data`).
 - Added in **1.20.0**. The receiver must run 1.20 before the producer sends it.
+
+## Booking dates
+
+A refund has two dates. The credit note — revenue, VAT, receivable and cost of
+goods — is booked on the event's own date, the date the credit note was issued.
+Each refund leg's money — receivable against the gateway account, and any
+rounding remainder — is booked on the day the money actually went back, which
+can be days or months later. The producer sends `order.refunded` only once the
+confirmed refunds cover the credit note, so the two dates differ whenever the
+provider confirms on a later day.
+
+Each leg in `refund_payments[]` therefore carries an optional `refunded_at`:
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `refunded_at` | string | no | When the provider confirmed this leg's money went back. ISO 8601 date-time in UTC, e.g. `2026-12-27T19:00:00Z`; the receiver takes the Danish calendar day of it. A value that is not a valid date-time is rejected (`invalid_data` on `data.refund_payments[<i>].refunded_at`). |
+
+```json
+"refund_payments": [
+    { "gateway": "costplus", "original_transaction_id": "cp_orig", "refund_transaction_id": "cp_refund", "amount": "100.00", "refunded_at": "2026-12-27T19:00:00Z" }
+]
+```
+
+- A leg without `refunded_at` is still valid. The receiver books its money on a
+  date of its own choosing; kaikei uses the day it received the webhook, in
+  Danish time.
+- If the credit note's date falls in a period the ledger has locked by the time
+  the event is booked, the receiver may move the credit note's lines to the
+  latest leg's date. That is the receiver's rule, not the contract's; the
+  contract only carries the dates.
+- v2 only. v1 is unchanged.
+- Added in **1.22.0**. The field is optional and additive, so the receiver may
+  run 1.22 after the producer starts sending it; it needs 1.22 only to rely on
+  the value being a valid date-time.
 
 ## Unpaid orders
 
